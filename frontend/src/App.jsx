@@ -94,13 +94,35 @@ function App() {
       </form>
 
       <h2>Student List</h2>
-      {students.map(student => (
-        <p key={student.id}>
-          {student.name} - {student.email} - {student.course}
-          <button onClick={() => startEdit(student)}>Edit</button>
-          <button onClick={() => deleteStudent(student.id)}>Delete</button>
-        </p>
-      ))}
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {students.map((student, index) => (
+              <tr key={student.id}>
+                <td>{index + 1}</td>
+                <td>{student.name}</td>
+                <td>{student.email}</td>
+                <td>{student.course}</td>
+                <td className="actions">
+                  <button onClick={() => startEdit(student)}>Edit</button>
+                  <button className="delete" onClick={() => deleteStudent(student.id)}>
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </main>
   );
 }
